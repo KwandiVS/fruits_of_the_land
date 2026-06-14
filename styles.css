@@ -1,0 +1,645 @@
+/* ===========================
+   FRUITS OF THE LAND
+   Brand Colors
+=========================== */
+
+:root {
+    --violet: #6A0DAD;
+    --maroon: #800000;
+    --navy: #0B1F3A;
+    --light-brown: #D2B48C;
+    --green: #4CAF50;
+    --white: #FFFFFF;
+    --light-bg: #F8F8F8;
+    --dark-text: #333333;
+    --shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* ===========================
+   RESET
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--light-bg);
+    color: var(--dark-text);
+    line-height: 1.6;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 40px;
+
+    background: var(--navy);
+    color: white;
+
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: var(--light-brown);
+}
+
+/* ===========================
+   HERO
+=========================== */
+
+.hero {
+    min-height: 85vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 60px 20px;
+
+    background:
+        linear-gradient(
+            rgba(11,31,58,0.85),
+            rgba(106,13,173,0.75)
+        ),
+        url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1400&q=80");
+
+    background-size: cover;
+    background-position: center;
+
+    color: white;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    margin-bottom: 40px;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.primary-btn,
+.assistant-box button {
+    background: var(--maroon);
+    color: white;
+
+    border: none;
+
+    padding: 14px 28px;
+
+    border-radius: 8px;
+
+    font-size: 1rem;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.primary-btn:hover,
+.assistant-box button:hover {
+    background: var(--violet);
+    transform: translateY(-2px);
+}
+
+/* ===========================
+   SECTION
+=========================== */
+
+.section {
+    padding: 70px 40px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    color: var(--navy);
+    font-size: 2.3rem;
+}
+
+/* ===========================
+   STATS
+=========================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 25px;
+
+    padding: 50px 40px;
+}
+
+.stat-card {
+    background: white;
+
+    padding: 30px;
+
+    text-align: center;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+.stat-card h2 {
+    color: var(--violet);
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+}
+
+/* ===========================
+   DASHBOARD
+=========================== */
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+    gap: 30px;
+}
+
+.profile-card,
+.recommendation-card {
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+.profile-card h3,
+.recommendation-card h3 {
+    color: var(--maroon);
+    margin-bottom: 20px;
+}
+
+.profile-card ul {
+    margin-left: 20px;
+}
+
+.recommendation-item {
+    padding: 15px;
+
+    margin-bottom: 15px;
+
+    background: #f3f3f3;
+
+    border-left: 5px solid var(--green);
+
+    border-radius: 8px;
+}
+
+/* ===========================
+   MARKETPLACE
+=========================== */
+
+.market-grid {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+
+    gap: 30px;
+}
+
+.market-column {
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+.market-column h3 {
+    color: var(--navy);
+    margin-bottom: 25px;
+}
+
+.market-card {
+    padding: 18px;
+
+    margin-bottom: 18px;
+
+    border-radius: 10px;
+
+    background: #f7f7f7;
+
+    border-left: 6px solid var(--violet);
+}
+
+.market-card h4 {
+    color: var(--maroon);
+    margin-bottom: 10px;
+}
+
+/* ===========================
+   TRANSPORT
+=========================== */
+
+.transport-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: white;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
+}
+
+.transport-table th {
+    background: var(--navy);
+
+    color: white;
+
+    padding: 18px;
+}
+
+.transport-table td {
+    padding: 18px;
+
+    text-align: center;
+
+    border-bottom: 1px solid #ddd;
+}
+
+.transport-table button {
+    background: var(--green);
+
+    color: white;
+
+    border: none;
+
+    padding: 10px 18px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.transport-table button:hover {
+    opacity: 0.9;
+}
+
+/* ===========================
+   CONTRACTS
+=========================== */
+
+.contract-grid {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+    gap: 25px;
+}
+
+.contract-card {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+
+    border-top: 6px solid var(--maroon);
+}
+
+.contract-card h3 {
+    color: var(--maroon);
+    margin-bottom: 15px;
+}
+
+.contract-card p {
+    margin-bottom: 8px;
+}
+
+/* ===========================
+   EQUIPMENT
+=========================== */
+
+.equipment-grid {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 25px;
+}
+
+.equipment-card {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+
+    text-align: center;
+}
+
+.equipment-card h3 {
+    color: var(--violet);
+    margin-bottom: 15px;
+}
+
+/* ===========================
+   ASSISTANT
+=========================== */
+
+.assistant-box {
+    max-width: 800px;
+
+    margin: auto;
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+.assistant-box input {
+    width: 70%;
+
+    padding: 14px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 8px;
+
+    margin-right: 10px;
+}
+
+.assistant-response {
+    margin-top: 25px;
+
+    background: #f3f3f3;
+
+    padding: 20px;
+
+    border-radius: 8px;
+
+    min-height: 90px;
+}
+
+/* ===========================
+   ENCYCLOPEDIA
+=========================== */
+
+#encyclopediaSearch {
+    width: 100%;
+
+    padding: 15px;
+
+    margin-bottom: 30px;
+
+    border-radius: 8px;
+
+    border: 1px solid #ccc;
+}
+
+.encyclopedia-grid {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 20px;
+}
+
+.encyclopedia-card {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+.encyclopedia-card h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+/* ===========================
+   FOOD DASHBOARD
+=========================== */
+
+.food-grid {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+
+    padding: 30px;
+
+    text-align: center;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+.food-card h3 {
+    color: var(--maroon);
+    margin-bottom: 15px;
+}
+
+/* ===========================
+   INVESTOR
+=========================== */
+
+.investor-cards {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 25px;
+
+    margin-bottom: 40px;
+}
+
+.investor-card {
+    background: white;
+
+    padding: 25px;
+
+    text-align: center;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+.investor-card h3 {
+    color: var(--violet);
+    margin-bottom: 10px;
+}
+
+.charts {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+
+    gap: 30px;
+}
+
+.chart-box {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+.chart-box h3 {
+    text-align: center;
+    margin-bottom: 20px;
+
+    color: var(--navy);
+}
+
+/* ===========================
+   FOUNDERS
+=========================== */
+
+.founders {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+    gap: 30px;
+}
+
+.founder-card {
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+.founder-card h3 {
+    color: var(--maroon);
+
+    margin-bottom: 10px;
+}
+
+.founder-card blockquote {
+    margin-top: 20px;
+
+    font-style: italic;
+
+    color: #555;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer {
+    background: var(--navy);
+
+    color: white;
+
+    text-align: center;
+
+    padding: 40px 20px;
+}
+
+footer h3 {
+    margin-bottom: 15px;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .assistant-box input {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .assistant-box button {
+        width: 100%;
+    }
+}

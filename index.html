@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits of the Land | Simplified, Profitable Farming</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+
+<header class="navbar">
+    <div class="logo">
+        🌱 Fruits of the Land
+    </div>
+
+    <nav>
+        <a href="#hero">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#marketplace">Marketplace</a>
+        <a href="#transport">Transport</a>
+        <a href="#contracts">Contracts</a>
+        <a href="#assistant">Assistant</a>
+        <a href="#investor">Investors</a>
+    </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="hero">
+
+    <div class="hero-content">
+
+        <h1>Simplified, Profitable Farming</h1>
+
+        <p>
+            Helping individuals, households, and farmers turn agriculture into
+            a reliable source of food security and income.
+        </p>
+
+        <button class="primary-btn"
+                onclick="scrollToSection('dashboard')">
+            Explore the Platform
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================= STATS ================= -->
+
+<section class="stats">
+
+    <div class="stat-card">
+        <h2 id="householdsCounter">0</h2>
+        <p>Smallholder Households</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="ruralCounter">0%</h2>
+        <p>Rural Population Reliant on Farming</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="fundingCounter">E0</h2>
+        <p>Funding Sought</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="waitlistCounter">0</h2>
+        <p>Waitlist Users</p>
+    </div>
+
+</section>
+
+<!-- ================= FARMER DASHBOARD ================= -->
+
+<section id="dashboard" class="section">
+
+    <div class="section-title">
+        <h2>Farmer Dashboard Demo</h2>
+    </div>
+
+    <div class="dashboard-container">
+
+        <div class="profile-card">
+
+            <h3>Sipho Dlamini</h3>
+
+            <p><strong>Location:</strong> Manzini</p>
+
+            <p><strong>Experience:</strong> Beginner Farmer</p>
+
+            <p><strong>Goals:</strong></p>
+
+            <ul>
+                <li>Generate extra income</li>
+                <li>Become self-sufficient</li>
+                <li>Expand to commercial farming</li>
+            </ul>
+
+        </div>
+
+        <div class="recommendation-card">
+
+            <h3>Today's Recommendations</h3>
+
+            <div id="recommendations">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= MARKETPLACE ================= -->
+
+<section id="marketplace" class="section">
+
+    <div class="section-title">
+        <h2>Marketplace</h2>
+    </div>
+
+    <div class="market-grid">
+
+        <div class="market-column">
+
+            <h3>Farmers</h3>
+
+            <div id="farmersList"></div>
+
+        </div>
+
+        <div class="market-column">
+
+            <h3>Buyers</h3>
+
+            <div id="buyersList"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= TRANSPORT ================= -->
+
+<section id="transport" class="section">
+
+    <div class="section-title">
+        <h2>Shared Transport</h2>
+    </div>
+
+    <table class="transport-table">
+
+        <thead>
+
+        <tr>
+            <th>Route</th>
+            <th>Capacity</th>
+            <th>Cost</th>
+            <th>Action</th>
+        </tr>
+
+        </thead>
+
+        <tbody id="transportBody">
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<!-- ================= CONTRACTS ================= -->
+
+<section id="contracts" class="section">
+
+    <div class="section-title">
+        <h2>Procurement Contracts</h2>
+    </div>
+
+    <div id="contractsContainer"
+         class="contract-grid">
+
+    </div>
+
+</section>
+
+<!-- ================= LAND & EQUIPMENT ================= -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>Land & Equipment Sharing</h2>
+    </div>
+
+    <div id="equipmentContainer"
+         class="equipment-grid">
+
+    </div>
+
+</section>
+
+<!-- ================= ASSISTANT ================= -->
+
+<section id="assistant" class="section">
+
+    <div class="section-title">
+        <h2>AI Farming Assistant</h2>
+    </div>
+
+    <div class="assistant-box">
+
+        <input type="text"
+               id="assistantInput"
+               placeholder="Ask a farming question...">
+
+        <button onclick="askAssistant()">
+            Ask
+        </button>
+
+        <div id="assistantResponse"
+             class="assistant-response">
+
+            Hello! Ask me anything about farming.
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= ENCYCLOPEDIA ================= -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>Agricultural Encyclopedia</h2>
+    </div>
+
+    <input type="text"
+           id="encyclopediaSearch"
+           placeholder="Search pests, seeds, diseases..."
+           onkeyup="searchEncyclopedia()">
+
+    <div id="encyclopediaResults"
+         class="encyclopedia-grid">
+
+    </div>
+
+</section>
+
+<!-- ================= FOOD DASHBOARD ================= -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>National Food Dashboard</h2>
+    </div>
+
+    <div class="food-grid">
+
+        <div class="food-card">
+            <h3>Tomato Supply</h3>
+            <p>Moderate</p>
+        </div>
+
+        <div class="food-card">
+            <h3>Potato Demand</h3>
+            <p>High</p>
+        </div>
+
+        <div class="food-card">
+            <h3>Poultry Demand</h3>
+            <p>Rising</p>
+        </div>
+
+        <div class="food-card">
+            <h3>Nutritional Priority</h3>
+            <p>Iron-rich vegetables</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= INVESTORS ================= -->
+
+<section id="investor" class="section">
+
+    <div class="section-title">
+        <h2>Investor Dashboard</h2>
+    </div>
+
+    <div class="investor-cards">
+
+        <div class="investor-card">
+            <h3>Prototype</h3>
+            <p>Complete</p>
+        </div>
+
+        <div class="investor-card">
+            <h3>Pilot Farms</h3>
+            <p>5</p>
+        </div>
+
+        <div class="investor-card">
+            <h3>Waitlist</h3>
+            <p>8 Users</p>
+        </div>
+
+        <div class="investor-card">
+            <h3>Funding Ask</h3>
+            <p>E150,000</p>
+        </div>
+
+    </div>
+
+    <div class="charts">
+
+        <div class="chart-box">
+
+            <h3>User Growth</h3>
+
+            <canvas id="userChart"></canvas>
+
+        </div>
+
+        <div class="chart-box">
+
+            <h3>Revenue Projection</h3>
+
+            <canvas id="revenueChart"></canvas>
+
+        </div>
+
+        <div class="chart-box">
+
+            <h3>Funding Allocation</h3>
+
+            <canvas id="fundingChart"></canvas>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FOUNDERS ================= -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>Meet the Founders</h2>
+    </div>
+
+    <div class="founders">
+
+        <div class="founder-card">
+
+            <h3>Vuyani Kwandile Simelane</h3>
+
+            <p>Founder, Designer & Developer</p>
+
+            <blockquote>
+                "I believe technology can make agriculture simpler,
+                more profitable and more attractive to young people."
+            </blockquote>
+
+        </div>
+
+        <div class="founder-card">
+
+            <h3>Phumlile Mphilo Zondo</h3>
+
+            <p>Business Manager & Agricultural Economist</p>
+
+            <blockquote>
+                "Agriculture should not only feed nations—
+                it should create opportunities."
+            </blockquote>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h3>Fruits of the Land</h3>
+
+    <p>Simplified, Profitable Farming</p>
+
+    <p>
+        Vuyani: 76790096 / 79790096
+    </p>
+
+    <p>
+        Phumlile: 76827939 / 79483975
+    </p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
